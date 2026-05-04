@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Tempo do Aluno</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <h1>Contador de Tempo</h1>
+
+    <input id="nome" placeholder="Nome do aluno">
+    <input id="turma" placeholder="Turma">
+
+    <h2 id="contador">0 s</h2>
+
+    <button id="iniciar">Iniciar</button>
+    <button id="finalizar">Finalizar</button>
+
+    <script type="module">
+        import { salvarAluno } from "../js/Crud.js";
+
+        let inicioTempo;
+        let intervalo;
+
+        const contador = document.getElementById("contador");
+
+        document.getElementById("iniciar").onclick = () => {
+            inicioTempo = Date.now();
+
+            intervalo = setInterval(() => {
+                let segundos = Math.floor((Date.now() - inicioTempo) / 1000);
+                contador.textContent = segundos + " s";
+            }, 1000);
+        };
+
+        document.getElementById("finalizar").onclick = async () => {
+            clearInterval(intervalo);
+
+            const nome = document.getElementById("nome").value;
+            const turma = document.getElementById("turma").value;
+            const tempoFinal = Math.floor((Date.now() - inicioTempo) / 1000);
+
+            await salvarAluno(nome, turma, tempoFinal);
+
+            alert("Tempo salvo com sucesso!");
+            window.location.href = "grafico.html";
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grafico</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<canvas id="grafico"></canvas>
+
+<script type="module">
+    import { buscarAlunosOrdenados } from "../js/Crud.js";
+
+    const alunos = await buscarAlunosOrdenados();
+
+    const nomes = alunos.map(a => a.nome);
+    const tempos = alunos.map(a => a.tempo);
+
+    new Chart(document.getElementById("grafico"), {
+        type: 'bar',
+        data: {
+            labels: nomes,
+            datasets: [{
+                label: 'Tempo',
+                data: tempos
+            }]
+        },
+        options: {
+            indexAxis: 'y'
+        }
+    });
+</script>
+
+</body>
+</html>
