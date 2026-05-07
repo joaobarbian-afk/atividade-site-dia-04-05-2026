@@ -1,0 +1,80 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fundo moderno */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    height: 100vh;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Card central */
+body > * {
+    text-align: center;
+}
+
+h1 {
+    color: #ffffff;
+    margin-bottom: 25px;
+    font-size: 32px;
+}
+
+/* Caixa principal */
+input, button, #contador {
+    width: 280px;
+    margin: 10px auto;
+    display: block;
+    border-radius: 8px;
+    font-size: 18px;
+}
+
+/* Inputs */
+input {
+    padding: 12px;
+    border: none;
+    outline: none;
+}
+
+/* Contador grande */
+#contador {
+    font-size: 40px;
+    font-weight: bold;
+    color: #ffffff;
+    margin: 20px auto;
+}
+
+/* Botões */
+button {
+    padding: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* Botão iniciar */
+#iniciar {
+    background-color: #00c853;
+    color: white;
+}
+
+#iniciar:hover {
+    background-color: #00a844;
+}
+
+/* Botão finalizar */
+#finalizar {
+    background-color: #d50000;
+    color: white;
+}
+
+#finalizar:hover {
+    background-color: #b00000;
+}

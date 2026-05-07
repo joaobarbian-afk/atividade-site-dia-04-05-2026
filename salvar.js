@@ -7,7 +7,7 @@ from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
 import { doc, setDoc } 
 from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
 
-const SENHA_ADMIN= "padaria123"; // só você sabe
+const SENHA_ADMIN= "Admin"; // só você sabe
 
 document.getElementById("btnCadastrar").addEventListener("click", async () => {
   const email = document.getElementById("email").value;

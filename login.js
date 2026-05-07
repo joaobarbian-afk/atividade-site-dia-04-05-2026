@@ -1,4 +1,4 @@
-import { auth, db } from "../js/FirebaseConfig.js";
+import { auth, db } from "./FirebaseConfig";
 
 import {
   createUserWithEmailAndPassword,
@@ -8,7 +8,7 @@ import {
 import { ref, set, get, child }
 from "https://www.gstatic.com/firebasejs/12.12.0/firebase-database.js";
 
-const SENHA_ADMIN = "TurmaDeDesenvolvimento";
+const SENHA_ADMIN = "Admin";
 
 const email = document.getElementById("Email");
 const senha = document.getElementById("Senha");
